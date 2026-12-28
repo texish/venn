@@ -1,0 +1,9 @@
+package {
+  name = "venn-tests"
+  version = "1.0.0"
+  avin = "0.0.90"
+}
+
+dependencies {
+  texish { git = "github.com/texish/texish", version = "0.0.4" }
+}

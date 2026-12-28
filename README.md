@@ -7,6 +7,12 @@ and words, numbers and crosses in them.
 \use{venn}
 ```
 
+It comes with texish. A project with a manifest names it, with the version that it is set with:
+
+```sh
+texish add venn
+```
+
 ## Example
 
 ```texish
