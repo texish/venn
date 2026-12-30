@@ -205,7 +205,7 @@ An expression has a name that is no set:
 ```
 
 ```text
-\shade: 'D' is no set; there are A, B, and an expression joins them by and, or, not and parentheses (line 1, column 8):
+\shade: 'D' is no set; there are A, B, and an expression joins them by and, or, not and parentheses (line 1, column 7):
 ```
 
 A mark has more than two regions to stand in. Name the other sets too, or write `only`, `\mark[only]{A}{7}`:
@@ -215,7 +215,7 @@ A mark has more than two regions to stand in. Name the other sets too, or write 
 ```
 
 ```text
-\mark: 'A' holds in 4 regions; a mark stands in one, or on the line between two (line 1, column 21):
+\mark: 'A' holds in 4 regions; a mark stands in one, or on the line between two (line 1, column 19):
 ```
 
 The words of a mark are too wide. Break them with `\\`, or make the circles larger:
@@ -225,7 +225,7 @@ The words of a mark are too wide. Break them with `\\`, or make the circles larg
 ```
 
 ```text
-\mark: the words are larger than the region where 'A and B' holds; a larger radius makes room (line 1, column 8):
+\mark: the words are larger than the region where 'A and B' holds; a larger radius makes room (line 1, column 7):
 ```
 
 ## What it does not do

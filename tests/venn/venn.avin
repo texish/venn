@@ -19,6 +19,9 @@ import texish.testing.{
   tone,
 }
 
+// The options in brackets, and no brackets where there are none.
+private bracketed(options: string) -> string = if options == "" then "" else s"[$options]"
+
 private val packageOnly = raw"\usepackage{venn}"
 
 private venn(body: string, options: string = "", before: string = "") -> Diagram =
@@ -28,10 +31,10 @@ private pair(body: string, options: string = "", before: string = "") -> Diagram
   diagram(s"$packageOnly$before\\venn[radius=100, sets=aa bb, $options]{$body}")
 
 private refusesVenn(options: string, body: string, message: string) =
-  refuses(s"$packageOnly\\venn[$options]{$body}", message)
+  refuses(s"$packageOnly\\venn${bracketed(options)}{$body}", message)
 
 private vennWarningsOf(options: string, body: string) -> Vector[string] =
-  attempted(s"$packageOnly\\venn[$options]{$body}").warnings
+  attempted(s"$packageOnly\\venn${bracketed(options)}{$body}").warnings
 
 // An area as it is painted: its border as closed lines of many points, those that it is kept inside of, and its paint.
 private data Area(border: Vector[Vector[Spot]], clips: Vector[Vector[Vector[Spot]]], paint: Paint)
@@ -174,9 +177,8 @@ severalShadings()
 
 @test("a hatching leaves the words and crosses in it free, and goes on beside them")
 hatchedMarks()
-  val areas = areasOf(
-    venn(raw"\shade[pattern=lines]{aa}\mark{aa and bb and cc}{x}\cross[only]{aa and bb}")
-  )
+  val areas =
+    areasOf(venn(raw"\shade[pattern=lines]{aa}\mark{aa and bb and cc}{x}\cross[only]{aa and bb}"))
   val crossAt = 2.0 * 100.0 * (100.0 - 69.282) / (200.0 - 1.5 * 69.282)
   assert(not (areas.head covers (0.0, 0.0)))
   assert(not (areas.head covers (0.0, crossAt)))
@@ -302,7 +304,8 @@ vennSettings()
   )).head.paint match
     Paint.Hatched(hatch) -> assertEq(hatch.color, tone("red"))
     other -> fail(s"$other")
-  val ((from, to)) = crossOf(pair(raw"\cross{aa and bb}", "", raw"\renewcommand{\venncrosssize}{20pt}")).head
+  val ((from, to)) =
+    crossOf(pair(raw"\cross{aa and bb}", "", raw"\renewcommand{\venncrosssize}{20pt}")).head
   assertNear(math.abs(to.0 - from.0), 20.0, 0.001)
   val set =
     diagram(raw"\usepackage{venn}\renewcommand{\vennradius}{50pt}\set vennoverlap {0.5}\venn[sets=aa bb]{}")
