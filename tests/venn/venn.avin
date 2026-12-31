@@ -22,7 +22,8 @@ import texish.testing.{
 // The options in brackets, and no brackets where there are none.
 private bracketed(options: string) -> string = if options == "" then "" else s"[$options]"
 
-private val packageOnly = raw"\usepackage{venn}"
+// The page has room for the larger drawings.
+private val packageOnly = raw"\usepackage{venn}\hsize 468pt\vsize 648pt"
 
 private venn(body: string, options: string = "", before: string = "") -> Diagram =
   diagram(s"$packageOnly$before\\venn[radius=100, sets=aa bb cc, $options]{$body}")
