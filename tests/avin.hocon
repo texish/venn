@@ -1,9 +1,9 @@
 package {
   name = "venn-tests"
   version = "1.0.0"
-  avin = "0.0.90"
+  avin = "0.0.93"
 }
 
 dependencies {
-  texish { git = "github.com/texish/texish", version = "0.0.4" }
+  texish { git = "github.com/texish/texish", version = "0.0.5" }
 }
